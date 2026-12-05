@@ -2,19 +2,33 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import FormField from "../components/FormField";
 import { genres } from "../data/songs";
+import resizeImage from "../utils/resizeImage";
 
 // Rechaza campos vacíos o que solo tengan espacios
 const notEmpty = (value) => value.trim() !== "" || "Este campo es requerido";
 
 export default function AddSong({ onAdd }) {
-  const { register, handleSubmit, formState: { errors } } = useForm();
+  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm();
   const navigate = useNavigate();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
+    const file = data.cover?.[0];
+    let cover = null;
+
+    if (file) {
+      try {
+        cover = await resizeImage(file);
+      } catch {
+        setError("cover", { message: "No se pudo leer la imagen. Prueba con JPG o PNG" });
+        return;
+      }
+    }
+
     onAdd({
       title: data.title.trim(),
       artist: data.artist.trim(),
       genre: data.genre,
+      cover,
     });
     navigate("/biblioteca");
   };
@@ -41,7 +55,11 @@ export default function AddSong({ onAdd }) {
           </select>
         </FormField>
 
-        <button type="submit" className="btn">Guardar canción</button>
+        <FormField id="cover" label="Portada (opcional)" error={errors.cover}>
+          <input id="cover" type="file" accept="image/*" {...register("cover")} />
+        </FormField>
+
+        <button type="submit" className="btn" disabled={isSubmitting}>Guardar canción</button>
       </form>
     </section>
   );

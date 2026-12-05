@@ -4,7 +4,7 @@ import { getCover } from "../data/songs";
 export default function SongCard({ song, playlists = [], onDelete, onToggleFavorite, onAddToPlaylist }) {
   return (
     <article className="card">
-      <img className="cover" src={getCover(song.id)} alt={`Portada de ${song.title}`} />
+      <img className="cover" src={getCover(song)} alt={`Portada de ${song.title}`} />
       <h3 className="card-title">{song.title}</h3>
       <p className="card-artist">{song.artist}</p>
       <span className="tag">{song.genre}</span>

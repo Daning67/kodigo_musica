@@ -9,8 +9,9 @@ export const initialSongs = [
   { id: "6", title: "Café y Lluvia", artist: "Mara Luna", genre: "Indie" },
 ];
 
-// Las canciones nuevas usan una portada genérica
-export const getCover = (id) => {
-  const hasCover = initialSongs.some((song) => song.id === id);
-  return `/covers/${hasCover ? id : "default"}.svg`;
+// Usa la foto elegida; si no hay, la portada ilustrada o la genérica
+export const getCover = (song) => {
+  if (song.cover) return song.cover;
+  const hasCover = initialSongs.some((initial) => initial.id === song.id);
+  return `/covers/${hasCover ? song.id : "default"}.svg`;
 };
