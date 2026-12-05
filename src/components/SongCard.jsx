@@ -1,8 +1,10 @@
+import { getCover } from "../data/songs";
+
 // Las acciones son opcionales: en Inicio la tarjeta solo muestra información
 export default function SongCard({ song, playlists = [], onDelete, onToggleFavorite, onAddToPlaylist }) {
   return (
     <article className="card">
-      <div className={`cover cover-${song.genre}`} aria-hidden="true">♫</div>
+      <img className="cover" src={getCover(song.id)} alt={`Portada de ${song.title}`} />
       <h3 className="card-title">{song.title}</h3>
       <p className="card-artist">{song.artist}</p>
       <span className="tag">{song.genre}</span>
